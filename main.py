@@ -27,6 +27,8 @@ def main():
     (X_trained_scaled,X_test_scaled,y_train,y_test,feature_names,scaler) = preprocess_data(df)
     print("Preprocessing completed. \n")
 
+    save_object(scaler,"scaler")
+
     logistic_model = get_logistic_model()
     logistic_model = train_model(logistic_model,X_trained_scaled,y_train)
     logistic_results = evaluate_model(logistic_model,X_test_scaled,y_test)
@@ -60,6 +62,7 @@ def main():
     print("FINAL MODEL COMPARISON")
     print(f"Logistic Regression Accuracy: {logistic_results['accuracy']:.4f}")
     print(f"Random Forest Accuracy: {rf_results['accuracy']:.4f}")
+    print(f"Neural Network Accuracy: {nn_results['accuracy']:.4f}")
     print("\nProject Pipeline Completed Successfully.\n")
 
 if __name__=="__main__":

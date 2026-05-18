@@ -9,7 +9,7 @@ def evualate_pytorch_model(model, X_test_scaled, y_test):
     with torch.no_grad():
         outputs = model(X_tensor)
 
-    predictions = (outputs >= 0.5).int().numpy()
+    predictions = (outputs >= 0.5).int().numpy().squeeze()
 
     accuracy = accuracy_score(y_test, predictions)
 

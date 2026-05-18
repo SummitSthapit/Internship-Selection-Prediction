@@ -29,7 +29,7 @@ def plot_feature_importance(model, feature_names):
     plt.barh(feature_names, importances)
     plt.title(f"Feature Importance from {model}")
     plt.xlabel('Importance')
-    plt.savefig(f'outputs/{model}_feature_importance.png')
+    plt.savefig(f'outputs/feature_importance.png')
     plt.close()
 
 #model comparision
